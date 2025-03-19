@@ -1,5 +1,5 @@
-## Issue 1 - Editor auto-saving draft should clear after save as draft or publish is performed
- 
-https://github.com/forem/forem/issues/18775
+## Issue 1 - Editor Auto-Saving Draft Should Clear After Save as Draft or Publish is Performed
 
-Bug is still happening since we were able to replicate it. The solution seems to not be complex, perhaps related to clearing the place where the auto-save data is being stored after clicking on the "Publish" or "Save draft" buttons.
+- Issue: [#18775](https://github.com/forem/forem/issues/18775)
+
+The bug is still happening, as we were able to replicate it. The solution seems to not be complex, and it is likely related to clearing the place where the auto-save data is being stored after clicking on the "Publish" or "Save draft" buttons.
