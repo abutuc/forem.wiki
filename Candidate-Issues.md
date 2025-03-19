@@ -1,6 +1,3 @@
-<...insert candidate issues here...>
-
-
 ## Issue 1 - Editor auto-saving draft should clear after save as draft or publish is performed
  
 https://github.com/forem/forem/issues/18775
