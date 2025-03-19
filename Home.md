@@ -1,5 +1,5 @@
 In this wiki we document the following deliverables:
 
-* [Open-source project description](https://github.com/abutuc/forem/wiki/Home)
+* [Open-source project description](https://github.com/abutuc/forem/wiki/Open‐source-project-description)
 * Candidate Issues
 * Documented Selected Issues
