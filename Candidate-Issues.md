@@ -8,5 +8,5 @@ The bug is still happening, as we were able to replicate it. The solution seems 
 
 - Issue: [#21680](https://github.com/forem/forem/issues/21680)
 
-Commented on the issue, let's check if it relevant.
+This issue describes a problem associated with the usability of the app, specifically for users that have a disability and can't interpret or visualize a posted image. Each image has an associated alternative description which can be helpful for browsers to support disability tools; however, currently when attaching an image the Forem renderer adds a default text for the image alternative description, which in most cases is not being changed by the author.
 
