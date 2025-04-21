@@ -13,6 +13,7 @@ Nonetheless, @benhalpern indicated to first implemented the removal of the defau
 
 Although the issue was reported on the post submission section of the platform, this issue happened on every section that had a Markdown editor, therefore the fix should be made at the markdown renderer level.
 
+**TODO: ADD DIAGRAM HERE**
 
 ## Source code files
 The source file modified on this issue was:
