@@ -1,5 +1,3 @@
-# Removal of Default Alt Image Description #21733
-
 ## The issue
 The [issue](https://github.com/forem/forem/issues/21680) was reported as a bug by @moopet which argued that the current implementation of the Forem's Markdown Editor renderer was not incentivizing the authors to change the default alternative text of uploaded images, making most of the uploaded and posted images have as alternative text "Image description" which impacts negatively the accessibility of the platform.
 
