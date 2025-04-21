@@ -1,2 +1,2 @@
 These are the documented issues our group has implemented in the Forem project:
-## [Removal of Default Alt Image Description](https://github.com/abutuc/forem/wiki/Removal-of-Default-Alt-Image-Description)
+- [Removal of Default Alt Image Description](https://github.com/abutuc/forem/wiki/Removal-of-Default-Alt-Image-Description)
