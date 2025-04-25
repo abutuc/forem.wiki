@@ -10,6 +10,6 @@ The bug is still happening, as we were able to replicate it. The solution seems 
 
 This issue describes a problem associated with the usability of the app, specifically for users that have a disability and can't interpret or visualize a posted image. Each image has an associated alternative description which can be helpful for browsers to support disability tools; however, currently when attaching an image, the Forem markdown renderer adds a default text for the image alternative description, which in most cases is not being changed by the author.
 
-## Issue 3 - [#21753]
+## Issue 3 - [#21753] - Sign out modal re-appearing after logging in
 
 This issue describes a bug where the sign-out confirmation modal ("Are you sure you want to sign out?") unexpectedly reappears immediately after a user signs out and logs back in. The problem occurs because the last visited path (/signout_confirm) is preserved and reused after login, causing the modal to display again even though the user has just authenticated.
