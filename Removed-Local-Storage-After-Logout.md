@@ -1,1 +1,57 @@
---
+# The issue
+Currently forem supports an auto-save draft feature that allows users to save their content without creating a specific draft, allowing them to navigate in the app freely and returning to the post editor and continue to edit the content of the post where they previously left off. However, the data associated with this auto-save feature is kept, as local storage, even after the user logs out of the account. If another user logs in the app, using the same computer, then the auto-saved content will be shown to the new user, which poses a security threat.
+
+# Requirements
+As a user, I expect my auto-saved content to be kept secure and confidential until I post.
+
+# Design of the fix
+Since this problem is tightly associated to the user log out flow, the most simple and straightforward fix would be to include a local storage clearing logic on signing out, since the data stored inside this local storage is not being used in later flows.
+
+# Source code files
+The source file modified on this issue was:
+* app/javascript/article-form/articleForm.jsx
+* app/views/users/signout_confirm.html.erb
+* cypress/e2e/seededFlows/loginFlows/userLogout.spec.js
+
+# Fix source code
+We first detected the source code responsible for triggering the signing out flow:
+
+```html
+<% title t("views.users.signout.meta.title", community: community_name) %>
+<div class="signout_confirm-wrapper">
+  <h1 class="fs-2xl mb-2">
+  <%= t("views.users.signout.heading") %>
+  </h1>
+ <%= form_tag destroy_user_session_path, method: :delete do %>
+    <button class="crayons-btn crayons-btn--l">
+      <%= t("views.users.signout.yes") %>
+    </button>
+  <% end %>
+
+</div>
+```
+
+This code was triggering a DELETE method and a subsequent destroy method on the server side. Since we needed to clear the local storage on the client side, we added the following script tag code:
+
+```html
+<script>
+function clearLocalStorageBeforeSignout(event) {
+  event.preventDefault();
+
+  localStorage.clear();
+  document.getElementById('signout-form').submit();
+}
+</script>
+```
+
+Which would be triggered by the `onclick` event
+```html
+ <%= form_tag destroy_user_session_path, method: :delete, id: "signout-form" do %>
+    <button class="crayons-btn crayons-btn--l" onclick="clearLocalStorageBeforeSignout(event)">
+      <%= t("views.users.signout.yes") %>
+    </button>
+  <% end %>
+```
+
+However, this fix was not solving the problem completely. Although it was successfully clearing the local storage, there was an event listener active that on component unload was invoking a localStoreContent method, which was triggering the creation of the specific item we were intending on deleting, namely, the one that held the auto-save feature draft information. 
+# Submit the fix
