@@ -54,4 +54,26 @@ Which would be triggered by the `onclick` event
 ```
 
 However, this fix was not solving the problem completely. Although it was successfully clearing the local storage, there was an event listener active that on component unload was invoking a localStoreContent method, which was triggering the creation of the specific item we were intending on deleting, namely, the one that held the auto-save feature draft information. 
+
+To solve this issue, and since removing the listener was not feasible, we created an additional session storage item called `isSigningOut` that would signal when the user signing out flow would start. So by adding this logic to our `clearLocalStorageBeforeSignout` method:
+
+```js
+sessionStorage.setItem('isSigningOut', 'true');
+```
+
+And adding this "if-condition" in the beginning of the localStoreContent method:
+```js
+if (sessionStorage.getItem('isSigningOut') === 'true') {
+   sessionStorage.removeItem('isSigningOut');
+   return;
+}
+```
+
+We were able to successfully fix the identified bug.
+
+Lastly, we updated the "userLogout.spec.js" cypress test to conform to the user logout behavior changes:
+```js
+expect(localStorage.length).to.eq(0);
+```
 # Submit the fix
+A pull request was submitted on the Forem's project Github at https://github.com/forem/forem/pull/21776.
