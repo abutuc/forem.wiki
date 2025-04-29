@@ -7,6 +7,8 @@ As a user, I expect my auto-saved content to be kept secure and confidential unt
 # Design of the fix
 Since this problem is tightly associated to the user log out flow, the most simple and straightforward fix would be to include a local storage clearing logic on signing out, since the data stored inside this local storage is not being used in later flows.
 
+![removed_local_storage](https://github.com/user-attachments/assets/9a834275-c2cf-4107-b879-fcce1025dbf0)
+
 # Source code files
 The source file modified on this issue was:
 * app/javascript/article-form/articleForm.jsx
