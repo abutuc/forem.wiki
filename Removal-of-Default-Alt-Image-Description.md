@@ -13,7 +13,7 @@ Nonetheless, @benhalpern indicated to first implemented the removal of the defau
 
 Although the issue was reported on the post submission section of the platform, this issue happened on every section that had a Markdown editor, therefore the fix should be made at the markdown renderer level.
 
-**TODO: ADD DIAGRAM HERE**
+![removed_default_alt_text](https://github.com/user-attachments/assets/b1d536d2-ae74-4f6e-9bbe-bd4b01af18cc)
 
 ## Source code files
 The source file modified on this issue was:
