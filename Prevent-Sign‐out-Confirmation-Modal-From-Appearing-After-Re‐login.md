@@ -14,7 +14,7 @@ To solve this, the `after_sign_in_path_for` method in` ApplicationController` wa
 
 This solution restores the intended UX by breaking the unintended loop between sign-out and sign-in.
 
-**TODO: ADD DIAGRAM HERE**
+![issue](https://github.com/user-attachments/assets/903b5678-f2e6-4c7f-a47e-bdcf8ff56c91)
 
 ## Source code files
 
