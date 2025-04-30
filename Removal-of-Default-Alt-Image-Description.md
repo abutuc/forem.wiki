@@ -9,7 +9,7 @@ Following a discussion regarding the relevance of the issue exposed by @moopet, 
 1. On content submission, if an image has the default alternative text, the markdown renderer should change the alternative text to empty.
 2. Prior content submission, either on creating or editing of content, an ML/AI tool should generate an editable alternative text on a specific image.
 
-Nonetheless, @benhalpern indicated to first implemented the removal of the default alternative image description and in the near future to target the ML/AI tool integration.
+Nonetheless, @benhalpern indicated to first implement the removal of the default alternative image description and in the near future to target the ML/AI tool integration.
 
 Although the issue was reported on the post submission section of the platform, this issue happened on every section that had a Markdown editor, therefore the fix should be made at the markdown renderer level.
 
@@ -23,7 +23,7 @@ The source file added on this issue was:
 * spec/services/markdown_processor/parser_spec.rb
 
 ## Fix source code
-By using the `gsub` method paired with a _regex_ expression I replaced the instances of [Image Description] with [].
+By using the `gsub` method paired with a _regex_ expression we replaced the instances of [Image Description] with [].
 ```ruby
 def initialize(content, source: nil, user: nil, liquid_tag_options: {})
 +     @content = content.gsub(/!\[Image Description\]/i, '![]')
