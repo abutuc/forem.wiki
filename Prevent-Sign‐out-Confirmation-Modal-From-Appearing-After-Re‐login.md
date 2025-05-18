@@ -1,6 +1,6 @@
 ## The Issue
 
-The issue was reported by @kaustubh-tripathi-1, who identified a bug where the sign-out confirmation modal ("Are you sure you want to sign out?") would reappear immediately after a user signs out and logs back in. This created a confusing and repetitive user experience.
+The [issue](https://github.com/forem/forem/issues/21753) was reported by @kaustubh-tripathi-1, who identified a bug where the sign-out confirmation modal ("Are you sure you want to sign out?") would reappear immediately after a user signs out and logs back in. This created a confusing and repetitive user experience.
 
 ## Requirements
 
@@ -18,12 +18,8 @@ This solution restores the intended UX by breaking the unintended loop between s
 
 ## Source code files
 
-The source file modified on this issue was:
-
+The source files modified on this issue were:
 - app/controllers/application_controller.rb
-
-The source file added on this issue was:
-
 - spec/requests/sessions_spec.rb
 
 ## Fix source code
