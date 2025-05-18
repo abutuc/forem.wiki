@@ -65,4 +65,4 @@ To ensure that the bug is resolved and doesn't reappear, a test was written:
 ```
 
 ## Submit the fix
-A pull request was submitted on the Forem's project Github at https://github.com/forem/forem/pull/21763.
+A pull request was submitted and successfully merged on the Forem's project Github at https://github.com/forem/forem/pull/21763.
