@@ -15,3 +15,13 @@ This issue describes a problem associated with the usability of the app, specifi
 - Issue: [#21753](https://github.com/forem/forem/issues/21753)
 
 This issue describes a bug where the sign-out confirmation modal ("Are you sure you want to sign out?") unexpectedly reappears immediately after a user signs out and logs back in. The problem occurs because the last visited path (/signout_confirm) is preserved and reused after login, causing the modal to display again even though the user has just authenticated.
+
+## Issue 4 - Draft Appearing for Another User when Logging Out and Signing In in Another Account 
+
+- Issue: [#21767](https://github.com/forem/forem/issues/21767)
+
+This issue was opened by our colleague José, that found a similar problem to Issue 1; however, it was closely related to a security and privacy problem.
+
+The issue described the following scenario:
+1. A user writes a post draft, does not save it, clicks on the 'X' in the top right corner and then signs out to let another person use the Website.
+2. When this other user logs into his account and wants to create a new post, the previous user's post will appear as if its his own post draft.
