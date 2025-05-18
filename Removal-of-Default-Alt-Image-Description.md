@@ -16,10 +16,8 @@ Although the issue was reported on the post submission section of the platform, 
 ![removed_default_alt_text](https://github.com/user-attachments/assets/b1d536d2-ae74-4f6e-9bbe-bd4b01af18cc)
 
 ## Source code files
-The source file modified on this issue was:
+The source files modified on this issue were:
 * app/services/markdown_processor/parser.rb
-
-The source file added on this issue was:
 * spec/services/markdown_processor/parser_spec.rb
 
 ## Fix source code
